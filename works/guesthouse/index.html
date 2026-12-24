@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; base-uri 'self'; form-action 'none'">
+  <title>«Անտառային տուն» հյուրատուն — Դիլիջան</title>
+  <meta name="description" content="Հյուրատուն Դիլիջանի անտառում՝ 4 համար, նախաճաշ, բուխարի, ամրագրում WhatsApp-ով։">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../stack.css">
+  <link rel="stylesheet" href="../demo.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <a class="brand" href="#" data-i18n="brand">Անտառային տուն</a>
+  <div class="lang" role="group" aria-label="Language">
+    <button data-lang="hy" class="on">ՀԱՅ</button><button data-lang="ru">РУС</button><button data-lang="en">ENG</button>
+  </div>
+</header>
+
+<section class="hero">
+  <img class="hero-img" src="img/hero.jpg" alt="">
+  <div class="hero-text" data-stack>
+    <h1 data-i18n="title">Լուռ տուն անտառում, որտեղ լսվում են միայն թռչունները</h1>
+    <p data-i18n="sub">Դիլիջան։ 4 համար, նախաճաշ տեղական մթերքներից, բուխարի, տեռաս՝ սարերի տեսարանով, և անվճար կայանատեղի։</p>
+  </div>
+</section>
+
+<section id="book" class="book" aria-labelledby="bookTitle">
+  <h2 id="bookTitle" class="book-title" data-i18n="bookTitle">Ամրագրում WhatsApp&#8209;ով</h2>
+  <div class="book-row">
+    <label><span data-i18n="fIn">Ժամանում</span><input type="date" id="in"></label>
+    <label><span data-i18n="fOut">Մեկնում</span><input type="date" id="out"></label>
+    <label class="wide"><span data-i18n="fRoom">Համար</span>
+      <select id="room">
+        <option value="25000" data-i18n="r1">Երկտեղանոց՝ պատշգամբով</option>
+        <option value="38000" data-i18n="r2">Առանձին տնակ ընտանիքի համար</option>
+        <option value="32000" data-i18n="r3">Ձեղնահարկ՝ բուխարիով</option>
+      </select>
+    </label>
+    <label class="narrow"><span data-i18n="fGuests">Հյուրեր</span><input type="number" id="guests" min="1" max="4" value="2"></label>
+    <output class="total" for="in out room" aria-live="polite"><span id="nights"></span><b id="total"></b></output>
+    <a class="btn" id="wa" href="#book" data-i18n="fSend">Գրել WhatsApp-ով</a>
+  </div>
+  <p class="book-note" data-i18n="fNote">WhatsApp-ը կբացվի պատրաստի հաղորդագրությամբ։ Պատասխանում ենք մեկ ժամվա ընթացքում։</p>
+</section>
+
+<section id="rooms" class="rooms">
+  <h2 data-i18n="roomsTitle">Համարներ</h2>
+  <article class="room">
+    <div class="gal">
+      <div class="gal-main"><img src="img/room1.jpg" width="1200" height="800" alt="" loading="lazy"></div>
+      <div class="thumbs">
+        <button type="button" data-photo="img/room1.jpg" aria-pressed="true"><img src="img/room1-1s.jpg" width="330" height="220" alt="" loading="lazy"></button>
+        <button type="button" data-photo="img/room1-2.jpg" aria-pressed="false"><img src="img/room1-2s.jpg" width="330" height="220" alt="" loading="lazy"></button>
+        <button type="button" data-photo="img/room1-3.jpg" aria-pressed="false"><img src="img/room1-3s.jpg" width="330" height="220" alt="" loading="lazy"></button>
+        <button type="button" data-photo="img/room1-4.jpg" aria-pressed="false"><img src="img/room1-4s.jpg" width="330" height="220" alt="" loading="lazy"></button>
+      </div>
+    </div>
+    <div class="room-body" data-stack>
+      <h3 data-i18n="r1">Երկտեղանոց՝ պատշգամբով</h3>
+      <p data-i18n="r1d">Տեսարան դեպի սարեր, սեփական լոգարան, նախաճաշը ներառված է։</p>
+      <p class="price" data-i18n="r1p">25&nbsp;000&nbsp;֏ <small>/ գիշեր</small></p>
+    </div>
+  </article>
+  <article class="room">
+    <div class="gal">
+      <div class="gal-main"><img src="img/room2.jpg" width="1200" height="800" alt="" loading="lazy"></div>
+      <div class="thumbs">
+        <button type="button" data-photo="img/room2.jpg" aria-pressed="true"><img src="img/room2-1s.jpg" width="330" height="220" alt="" loading="lazy"></button>
+        <button type="button" data-photo="img/room2-2.jpg" aria-pressed="false"><img src="img/room2-2s.jpg" width="330" height="220" alt="" loading="lazy"></button>
+        <button type="button" data-photo="img/room2-3.jpg" aria-pressed="false"><img src="img/room2-3s.jpg" width="330" height="220" alt="" loading="lazy"></button>
+        <button type="button" data-photo="img/room2-4.jpg" aria-pressed="false"><img src="img/room2-4s.jpg" width="330" height="220" alt="" loading="lazy"></button>
+      </div>
+    </div>
+    <div class="room-body" data-stack>
+      <h3 data-i18n="r2">Առանձին տնակ ընտանիքի համար</h3>
+      <p data-i18n="r2d">Մինչև 4 հյուր, երկու սենյակ, մանկական մահճակալ՝ ըստ պահանջի։</p>
+      <p class="price" data-i18n="r2p">38&nbsp;000&nbsp;֏ <small>/ գիշեր</small></p>
+    </div>
+  </article>
+  <article class="room">
+    <div class="gal">
+      <div class="gal-main"><img src="img/room3.jpg" width="900" height="600" alt="" loading="lazy"></div>
+      <div class="thumbs">
+        <button type="button" data-photo="img/room3.jpg" aria-pressed="true"><img src="img/room3-1s.jpg" width="330" height="220" alt="" loading="lazy"></button>
+        <button type="button" data-photo="img/room3-2.jpg" aria-pressed="false"><img src="img/room3-2s.jpg" width="330" height="220" alt="" loading="lazy"></button>
+        <button type="button" data-photo="img/room3-3.jpg" aria-pressed="false"><img src="img/room3-3s.jpg" width="330" height="220" alt="" loading="lazy"></button>
+        <button type="button" data-photo="img/room3-4.jpg" aria-pressed="false"><img src="img/room3-4s.jpg" width="330" height="220" alt="" loading="lazy"></button>
+      </div>
+    </div>
+    <div class="room-body" data-stack>
+      <h3 data-i18n="r3">Ձեղնահարկ՝ բուխարիով</h3>
+      <p data-i18n="r3d">Երկուսի համար՝ բուխարի և պատուհան տանիքում․ աստղերը հենց մահճակալի վերևում են։</p>
+      <p class="price" data-i18n="r3p">32&nbsp;000&nbsp;֏ <small>/ գիշեր</small></p>
+    </div>
+  </article>
+</section>
+
+<section class="breakfast">
+  <img src="img/breakfast.jpg" alt="" loading="lazy">
+  <div data-stack>
+    <h2 data-i18n="bTitle">Նախաճաշ՝ հարևան ֆերմաներից</h2>
+    <p data-i18n="bText">Մածուն, տնական պանիր, մեղր, թարմ լավաշ և տատիկի մուրաբաները։ Մատուցում ենք տեռասում՝ 8:30-ից մինչև&nbsp;11:00։</p>
+  </div>
+</section>
+
+<section id="near" class="near">
+  <h2 data-i18n="nearTitle">Շրջակայքում</h2>
+  <ol class="trail">
+    <li>
+      <span class="when" data-i18n="t3">Դարպասից</span>
+      <img src="img/hills.jpg" alt="" loading="lazy">
+      <h3 data-i18n="n3">Դիլիջանի ազգային պարկ</h3>
+      <p data-i18n="n3t">Անտառային արահետներ՝ ամբողջ օրվա համար</p>
+    </li>
+    <li>
+      <span class="when" data-i18n="t1">15 րոպե</span>
+      <img src="img/lake.jpg" alt="" loading="lazy">
+      <h3 data-i18n="n1">Պարզ լիճ</h3>
+      <p data-i18n="n1t">Զբոսանք լճի շուրջը և նավակներ</p>
+    </li>
+    <li>
+      <span class="when" data-i18n="t2">20 րոպե</span>
+      <img src="img/monastery.jpg" alt="" loading="lazy">
+      <h3 data-i18n="n2">Հաղարծին վանք</h3>
+      <p data-i18n="n2t">X–XIII դարերի վանական համալիր</p>
+    </li>
+  </ol>
+</section>
+
+<footer class="foot">
+  <span data-i18n="foot">«Անտառային տուն» հյուրատուն։ Կայքը՝ Webjoi</span>
+  <a href="#book" data-i18n="cta">Ամրագրել</a>
+</footer>
+<a class="back-pill" href="../../index.html#works">← Webjoi</a>
+<script src="dict.js"></script>
+<script src="../../stack.js"></script>
+<script src="../common.js"></script>
+<script src="site.js"></script>
+</body>
+</html>

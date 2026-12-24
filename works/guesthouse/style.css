@@ -1,0 +1,117 @@
+/* Гостевой дом в Дилижане: пихта, мох, береста, дерево балкона. Главное — панель брони с живой суммой. */
+:root {
+  --fir: #1F3326;
+  --moss: #6E8A5A;
+  --birch: #EEF0EA;
+  --wood: #A8693F;
+  --fog: #D5DDD6;
+  --serif: Georgia, Sylfaen, "Times New Roman", serif;
+  --sans: "Segoe UI", system-ui, Arial, sans-serif;
+  --lang-bg: var(--birch); --lang-fg: var(--fir); --lang-line: rgba(238, 240, 234, .8);
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--birch); color: var(--fir); font: 17px/1.65 var(--sans); }
+img { display: block; max-width: 100%; }
+a, button { color: inherit; }
+:focus-visible { outline: 3px solid var(--wood); outline-offset: 3px; }
+h1, h2, h3 { font-family: var(--serif); font-weight: 400; margin: 0; }
+h2 { font-size: clamp(32px, 4vw, 48px); line-height: 1.1; }
+
+.top { position: absolute; z-index: 5; top: 0; left: 0; right: 0; display: flex; justify-content: space-between; align-items: center; padding: 22px clamp(20px, 5vw, 72px); color: var(--birch); }
+.brand { font: 400 26px/1 var(--serif); text-decoration: none; }
+
+/* первый экран: фото леса, заголовок внизу слева */
+.hero { position: relative; height: min(92vh, 820px); min-height: 520px; color: var(--birch); background: var(--fir); }
+.hero-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .82; }
+.hero-text { position: absolute; left: clamp(20px, 5vw, 72px); right: clamp(20px, 5vw, 72px); bottom: 120px; max-width: 760px; }
+.hero-text.stack { align-items: end; }
+.hero h1 { font-size: clamp(38px, 5.4vw, 72px); line-height: 1.06; margin-bottom: 16px; text-shadow: 0 2px 24px rgba(15, 30, 20, .5); }
+.hero p { margin: 0; max-width: 54ch; font-size: 18px; text-shadow: 0 1px 12px rgba(15, 30, 20, .6); }
+/* на компьютере панель брони целиком на первом экране, под ней место для кнопки «← Webjoi» */
+@media (min-width: 981px) {
+  .hero { height: min(100vh - 176px, 820px); min-height: 470px; }
+  .hero h1 { font-size: clamp(38px, min(5.4vw, 8.6vh), 72px); }
+}
+
+/* панель брони наезжает на низ фото */
+.book { position: relative; z-index: 2; margin: -76px clamp(12px, 4vw, 56px) 0; background: var(--fir); color: var(--birch); border-radius: 10px; padding: 22px 24px 18px; }
+.book-title { font-size: 22px; margin-bottom: 14px; color: var(--fog); }
+.book-row { display: grid; grid-template-columns: 1fr 1fr 1.6fr .6fr 160px auto; gap: 12px; align-items: end; }
+.book label { display: grid; gap: 5px; font-size: 14px; color: var(--fog); min-width: 0; }
+.book input, .book select { width: 100%; height: 46px; min-width: 0; font: 16px var(--sans); padding: 11px 10px; border: 0; border-radius: 6px; background: var(--birch); color: var(--fir); }
+.total { display: grid; gap: 5px; padding-left: 8px; font-size: 14px; color: var(--fog); white-space: nowrap; }
+.total b { display: grid; align-items: center; height: 46px; font: 400 25px/1 var(--serif); font-variant-numeric: lining-nums tabular-nums; color: #F1C9A2; }
+.total b.empty { font-size: 18px; }
+.btn { display: inline-block; font: 600 16px/1 var(--sans); padding: 15px 20px; border-radius: 6px; background: var(--wood); color: #fff; text-decoration: none; text-align: center; }
+.btn:hover { background: #8F5631; }
+.book-note { margin: 12px 0 0; font-size: 14px; color: var(--fog); }
+
+/* номера — строки «галерея | текст» по очереди */
+.rooms { padding: clamp(64px, 9vw, 120px) clamp(20px, 5vw, 72px) 0; max-width: 1240px; margin: 0 auto; }
+.rooms > h2 { margin-bottom: 36px; }
+.room { display: grid; grid-template-columns: 1.25fr 1fr; gap: clamp(24px, 4vw, 64px); align-items: center; margin-bottom: clamp(40px, 6vw, 80px); }
+.room:nth-of-type(2) { grid-template-columns: 1fr 1.25fr; }
+.room:nth-of-type(2) .gal { order: 2; }
+.gal { min-width: 0; }
+.gal-main { position: relative; aspect-ratio: 3 / 2; border-radius: 6px; overflow: hidden; background: var(--fog); touch-action: pan-y; }
+.gal-main img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.gal-main img + img { animation: photo-in .28s ease-out; }
+@keyframes photo-in { from { opacity: 0; } }
+.thumbs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 8px; }
+.thumbs button { position: relative; padding: 0; border: 0; border-radius: 6px; overflow: hidden; background: var(--fog); cursor: pointer; }
+.thumbs img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; opacity: .86; transition: opacity .16s; }
+.thumbs [aria-pressed="true"] img { opacity: 1; }
+.thumbs [aria-pressed="true"]::after { content: ""; position: absolute; inset: 0; border: 3px solid var(--wood); border-radius: inherit; }
+@media (hover: hover) { .thumbs button:hover img { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .gal-main img + img { animation: none; } .thumbs img { transition: none; } }
+.room h3 { font-size: clamp(26px, 2.6vw, 34px); line-height: 1.15; margin-bottom: 10px; }
+.room p { margin: 0 0 14px; max-width: 44ch; }
+.price { font: 400 28px/1 var(--serif); color: var(--wood); }
+.price small { font: 15px var(--sans); color: var(--moss); }
+
+.breakfast { display: grid; grid-template-columns: 1fr 1fr; background: var(--fog); }
+.breakfast img { width: 100%; height: 100%; min-height: 380px; object-fit: cover; }
+.breakfast > div { padding: clamp(40px, 6vw, 96px) clamp(20px, 5vw, 72px); align-self: center; }
+.breakfast h2 { margin-bottom: 16px; }
+.breakfast p { margin: 0; max-width: 46ch; }
+
+/* что рядом — тропа от калитки, остановки по расстоянию */
+.near { padding: clamp(64px, 9vw, 120px) clamp(20px, 5vw, 72px); max-width: 1240px; margin: 0 auto; }
+.near > h2 { margin-bottom: 40px; }
+.trail { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; position: relative; }
+.trail li { position: relative; min-width: 0; }
+/* точка, время и пунктир стоят на одной средней линии; пунктир доходит до следующей точки */
+.when { position: relative; display: flex; align-items: center; gap: 10px; margin-bottom: 14px; line-height: 24px; font-weight: 600; color: #4F6A3E; }
+.when::before { content: ""; flex: none; width: 14px; height: 14px; border-radius: 50%; background: var(--birch); border: 2px solid var(--fir); }
+.when::after { content: ""; position: absolute; z-index: -1; left: 14px; right: -28px; top: calc(50% - 1px); border-top: 2px dashed var(--moss); }
+.trail { isolation: isolate; }
+.trail li:first-child .when::before { background: var(--wood); border-color: var(--wood); }
+.trail li:last-child .when::after { right: 0; }
+.when .ln { justify-self: start; background: var(--birch); padding-right: 10px; box-shadow: -10px 0 var(--birch); }
+.trail img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 6px; margin-bottom: 14px; }
+.trail h3 { font-size: 24px; line-height: 1.2; margin-bottom: 4px; }
+.trail p { margin: 0; color: #4C5E4F; }
+
+.foot { display: flex; flex-wrap: wrap; gap: 12px 24px; justify-content: space-between; align-items: center; background: var(--fir); color: var(--fog); padding: 28px clamp(20px, 5vw, 72px) 84px; font-size: 15px; }
+.foot a { color: #F1C9A2; font-weight: 600; }
+
+@media (max-width: 980px) {
+  .book-row { grid-template-columns: 1fr 1fr; }
+  .book .wide { grid-column: span 2; }
+  .total { grid-column: span 2; padding: 0; }
+  .book-row .btn { grid-column: span 2; }
+}
+@media (max-width: 760px) {
+  .brand { font-size: clamp(16px, 5.4vw, 26px); white-space: nowrap; }
+  .hero { height: 78vh; min-height: 480px; }
+  .hero-text { bottom: 96px; }
+  .room, .room:nth-of-type(2), .breakfast { grid-template-columns: 1fr; }
+  .room:nth-of-type(2) .gal { order: 0; }
+  .breakfast img { min-height: 240px; height: 260px; }
+  .trail { grid-template-columns: 1fr; gap: 36px; }
+  .trail li { padding-left: 28px; }
+  .when { margin-left: -28px; gap: 14px; position: static; }
+  .when .ln { box-shadow: none; }
+  .when::after, .trail li:last-child .when::after { left: 6px; right: auto; top: 19px; bottom: -41px; border-top: 0; border-left: 2px dashed var(--moss); }
+  .trail li:last-child .when::after { bottom: 0; }
+}
