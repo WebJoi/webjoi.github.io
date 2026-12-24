@@ -1,0 +1,12 @@
+/* Три языка в одной ячейке: см. stack.js */
+.stack { display: inline-grid; grid-template-columns: minmax(min-content, 1fr); vertical-align: top; text-decoration: inherit; }
+/* Строки абзаца примерно одной длины: последнее слово не остаётся одно */
+.stack { text-wrap: balance; }
+div.stack, :is(h1, h2, h3, p, dt, dd, figcaption, legend) > .stack { display: grid; }
+.stack > .ln { grid-area: 1 / 1; min-width: 0; text-decoration: inherit; visibility: hidden; opacity: 0; }
+html[lang="hy"] .ln[lang="hy"], html[lang="ru"] .ln[lang="ru"], html[lang="en"] .ln[lang="en"] { visibility: inherit; opacity: 1; }
+.lang-live .stack > .ln { transition: opacity .12s, visibility 0s .12s; }
+.lang-live[lang="hy"] .stack > .ln[lang="hy"], .lang-live[lang="ru"] .stack > .ln[lang="ru"], .lang-live[lang="en"] .stack > .ln[lang="en"] { transition: opacity .28s .08s; }
+summary > .stack { width: calc(100% - 1.6em); }
+.btn > .stack { justify-items: center; }
+@media (prefers-reduced-motion: reduce) { .lang-live .stack > .ln { transition: none !important; } }
