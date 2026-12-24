@@ -1,0 +1,16 @@
+/* Общее для демо-сайтов: кнопка «назад к портфолио» и переключатель языка */
+.back-pill { position: fixed; left: 14px; bottom: 14px; z-index: 50; background: #16213A; color: #F3F4F1; font: 600 14px/1 "Segoe UI", system-ui, Arial, sans-serif; padding: 10px 15px; border-radius: 8px; text-decoration: none; }
+.back-pill:hover { background: #2A3A5E; }
+.back-pill:focus-visible { outline: 3px solid #F2A541; outline-offset: 2px; }
+.shot .back-pill { display: none; }
+
+.lang { display: inline-flex; border: 1.5px solid var(--lang-line, currentColor); border-radius: 6px; overflow: hidden; }
+.lang button { font: 600 13px/1 "Segoe UI", system-ui, Arial, sans-serif; padding: 8px 10px; background: none; border: 0; color: inherit; cursor: pointer; }
+.lang button.on { background: var(--lang-bg, #16213A); color: var(--lang-fg, #fff); }
+.lang button:focus-visible { outline: 2px solid var(--lang-line, currentColor); outline-offset: -4px; }
+
+/* Без одинокого слова на последней строке */
+h1, h2 { text-wrap: balance; }
+
+/* Длинные армянские слова не должны распирать сетку на телефоне */
+h1, h2, h3, p, span, b, small, figcaption, dt, dd, td { overflow-wrap: break-word; }
