@@ -1,0 +1,47 @@
+// Русский и английский тексты (армянский — в index.html)
+window.DICT = {
+  ru: {
+    _title: "«Нор Тун» — ремонт квартир в Ереване",
+    brand: "Нор Тун", navCalc: "Рассчитать цену",
+    title: "Ремонт квартиры по цене, которую вы знаете заранее",
+    sub: "Фиксированная смета до начала работ, фотоотчёт каждый день и гарантия 2 года. Уже отремонтировали больше 140 квартир.",
+    hint: "Двигайте ползунок или впишите свою площадь: план и цена изменятся сразу.",
+    areaLbl: "Площадь квартиры", areaTip: "Можно вписать точное число, например 63,5 (от 10 до 500)", kindLbl: "Вид ремонта",
+    k1: "Косметический", k2: "Капитальный", k3: "Под ключ с материалами", design: "Дизайн-проект",
+    resLbl: "Примерная стоимость", send: "Отправить расчёт в Телеграм",
+    resNote: "Точную смету составит прораб после бесплатного замера.",
+    baTitle: "С чего начинаем и чем заканчиваем", ba1: "До", ba2: "После",
+    svTitle: "Что делаем",
+    sv1: "Стены и потолки", sv1t: "Выравнивание, покраска, обои",
+    sv2: "Кухня и ванная", sv2t: "Плитка, сантехника, установка мебели",
+    sv3: "Своя бригада", sv3t: "Без субподрядчиков, один ответственный прораб",
+    stepsTitle: "Как проходит ремонт",
+    p1: "Замер", p1t: "Бесплатно, в удобное время, 1 час",
+    p2: "Смета", p2t: "Фиксированная цена — подписываем договор",
+    p3: "Работы", p3t: "Фотоотчёт в Телеграм каждый вечер",
+    p4: "Приёмка", p4t: "Проверяете по списку и оплачиваете последний этап",
+    foot: "«Нор Тун». Сайт сделал Webjoi"
+  },
+  en: {
+    _title: "Nor Tun — apartment renovation in Yerevan",
+    brand: "Nor Tun", navCalc: "Get a price",
+    title: "Apartment renovation at a price you know upfront",
+    sub: "A fixed estimate before work starts, photo reports every day and a 2-year warranty. More than 140 apartments renovated so far.",
+    hint: "Move the slider or type your own area: the plan and the price change right away.",
+    areaLbl: "Apartment area", areaTip: "You can type the exact number, e.g. 63.5 (from 10 to 500)", kindLbl: "Type of renovation",
+    k1: "Cosmetic", k2: "Major renovation", k3: "Turnkey with materials", design: "Design project",
+    resLbl: "Estimated cost", send: "Send the estimate via Telegram",
+    resNote: "The foreman prepares an exact estimate after a free measurement visit.",
+    baTitle: "Where we start and where we finish", ba1: "Before", ba2: "After",
+    svTitle: "What we do",
+    sv1: "Walls and ceilings", sv1t: "Levelling, painting, wallpaper",
+    sv2: "Kitchen and bathroom", sv2t: "Tiles, plumbing, furniture installation",
+    sv3: "Our own crew", sv3t: "No subcontractors, one responsible foreman",
+    stepsTitle: "How it works",
+    p1: "Measurement", p1t: "Free, at a time that suits you, 1 hour",
+    p2: "Estimate", p2t: "Fixed price — we sign a contract",
+    p3: "Works", p3t: "Photo report in Telegram every evening",
+    p4: "Handover", p4t: "You check against a list and pay the final stage",
+    foot: "Nor Tun. Website by Webjoi"
+  }
+};

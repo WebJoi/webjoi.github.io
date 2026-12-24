@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; base-uri 'self'; form-action 'none'">
+  <title>«Նոր Տուն» — բնակարանների վերանորոգում Երևանում</title>
+  <meta name="description" content="Բնակարանի վերանորոգում ֆիքսված նախահաշվով․ արժեքի հաշվիչ, փուլեր, 2 տարի երաշխիք։">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../stack.css">
+  <link rel="stylesheet" href="../demo.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <a class="brand" href="#"><span data-i18n="brand">Նոր Տուն</span></a>
+  <div class="lang" role="group" aria-label="Language">
+    <button data-lang="hy" class="on">ՀԱՅ</button><button data-lang="ru">РУС</button><button data-lang="en">ENG</button>
+  </div>
+</header>
+
+<section class="hero" id="calc">
+  <div class="hero-text" data-stack>
+    <h1 data-i18n="title">Բնակարանի վերանորոգում՝ գնով, որը գիտեք նախապես</h1>
+    <p data-i18n="sub">Ֆիքսված նախահաշիվ՝ աշխատանքներից առաջ, ֆոտոհաշվետվություն ամեն օր և 2 տարի երաշխիք։ Արդեն վերանորոգել ենք 140-ից ավելի բնակարան։</p>
+    <p class="hint" data-i18n="hint">Շարժեք սահիչը կամ գրեք ձեր մակերեսը՝ հատակագիծն ու գինը կփոխվեն միանգամից։</p>
+  </div>
+  <img class="hero-photo" src="img/hero.jpg" width="1600" height="844" alt="">
+
+  <div class="calc">
+    <svg class="plan" id="plan" role="img" aria-label="Plan">
+      <rect id="room" x="0" y="0" width="10" height="10" fill="#FBFAF6" stroke="#2F5D8A" stroke-width="3"/>
+      <line id="dimW" stroke="#2F5D8A" stroke-width="1.5"/>
+      <line id="dimH" stroke="#2F5D8A" stroke-width="1.5"/>
+      <text id="txtW" text-anchor="middle" fill="#2F5D8A" font-size="15">0</text>
+      <text id="txtH" fill="#2F5D8A" font-size="15">0</text>
+      <text id="txtA" text-anchor="middle" fill="#26292C" font-size="26" font-weight="600">0</text>
+    </svg>
+
+    <div class="field">
+      <label for="areaNum" id="areaLbl" data-i18n="areaLbl">Բնակարանի մակերեսը</label>
+      <span class="num"><input type="text" id="areaNum" inputmode="decimal" autocomplete="off" maxlength="6" value="60" aria-describedby="areaTip"> m²</span>
+      <input type="range" id="area" min="20" max="200" step="1" value="60" aria-labelledby="areaLbl">
+      <small id="areaTip" data-i18n="areaTip">Կարող եք գրել ճշգրիտ թիվը, օրինակ՝ 63,5 (10-ից 500)</small>
+    </div>
+    <fieldset class="kinds">
+      <legend data-i18n="kindLbl">Վերանորոգման տեսակը</legend>
+      <label><input type="radio" name="kind" value="18000" checked><span data-i18n="k1">Կոսմետիկ</span><small>18&nbsp;000&nbsp;֏/m²</small></label>
+      <label><input type="radio" name="kind" value="35000"><span data-i18n="k2">Հիմնանորոգում</span><small>35&nbsp;000&nbsp;֏/m²</small></label>
+      <label><input type="radio" name="kind" value="52000"><span data-i18n="k3">Բանալին ձեռքին՝ նյութերով</span><small>52&nbsp;000&nbsp;֏/m²</small></label>
+    </fieldset>
+    <label class="check"><input type="checkbox" id="design"><span data-stack><span data-i18n="design">Դիզայն-նախագիծ</span> <small>+&nbsp;4&nbsp;000&nbsp;֏/m²</small></span></label>
+
+    <div class="result">
+      <div>
+        <span class="res-lbl" data-i18n="resLbl">Մոտավոր արժեքը</span>
+        <b id="total">1 080 000 ֏</b>
+        <span id="days"></span>
+      </div>
+      <a class="btn" id="send" href="#calc" data-i18n="send">Ուղարկել հաշվարկը Telegram-ով</a>
+    </div>
+    <p class="res-note" data-i18n="resNote">Ճշգրիտ նախահաշիվը կկազմի վարպետը՝ անվճար չափագրումից հետո։</p>
+  </div>
+</section>
+
+<section class="ba">
+  <h2 data-i18n="baTitle">Որտեղից ենք սկսում և ինչով ենք ավարտում</h2>
+  <div class="ba-grid">
+    <figure><img src="img/before.jpg" alt="" loading="lazy"><figcaption data-i18n="ba1">Մինչև</figcaption></figure>
+    <figure><img src="img/kitchen.jpg" alt="" loading="lazy"><figcaption class="after" data-i18n="ba2">Հետո</figcaption></figure>
+  </div>
+</section>
+
+<section class="services">
+  <h2 data-i18n="svTitle">Ինչ ենք անում</h2>
+  <div class="sv-list">
+    <article><img src="img/roller.jpg" alt="" loading="lazy"><div data-stack><h3 data-i18n="sv1">Պատեր և առաստաղներ</h3><p data-i18n="sv1t">Հարթեցում, ներկում, պաստառ</p></div></article>
+    <article><img src="img/kitchen2.jpg" alt="" loading="lazy"><div data-stack><h3 data-i18n="sv2">Խոհանոց և լոգարան</h3><p data-i18n="sv2t">Սալիկ, սանտեխնիկա, կահույքի տեղադրում</p></div></article>
+    <article><img src="img/team.jpg" alt="" loading="lazy"><div data-stack><h3 data-i18n="sv3">Սեփական բրիգադ</h3><p data-i18n="sv3t">Առանց ենթակապալառուների, մեկ պատասխանատու վարպետ</p></div></article>
+  </div>
+</section>
+
+<section class="steps">
+  <h2 data-i18n="stepsTitle">Ինչպես է անցնում վերանորոգումը</h2>
+  <ol class="tape">
+    <li><b data-i18n="p1">Չափագրում</b><span data-i18n="p1t">Անվճար, ձեզ հարմար ժամին, 1 ժամ</span></li>
+    <li><b data-i18n="p2">Նախահաշիվ</b><span data-i18n="p2t">Ֆիքսված գին․ ստորագրում ենք պայմանագիր</span></li>
+    <li><b data-i18n="p3">Աշխատանքներ</b><span data-i18n="p3t">Ֆոտոհաշվետվություն Telegram-ով ամեն երեկո</span></li>
+    <li><b data-i18n="p4">Ընդունում</b><span data-i18n="p4t">Ստուգում եք ցուցակով և վճարում վերջին փուլը</span></li>
+  </ol>
+</section>
+
+<footer class="foot">
+  <span data-i18n="foot">«Նոր Տուն»։ Կայքը՝ Webjoi</span>
+  <a href="#calc" data-i18n="navCalc">Հաշվել գինը</a>
+</footer>
+<a class="back-pill" href="../../index.html#works">← Webjoi</a>
+<script src="dict.js"></script>
+<script src="../../stack.js"></script>
+<script src="../common.js"></script>
+<script src="calc.js"></script>
+</body>
+</html>

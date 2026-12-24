@@ -1,0 +1,113 @@
+/* Ремонт «Նոր Տուն»: штукатурка, графит, жёлтая рулетка, синий чертёж. Главное — план, который растёт с площадью. */
+:root {
+  --plaster: #ECEBE6;
+  --graphite: #26292C;
+  --tape: #F2C230;
+  --blue: #2F5D8A;
+  --paper: #FBFAF6;
+  --gray: #5E6369;
+  --din: "Bahnschrift", "Segoe UI", system-ui, sans-serif;
+  --sans: "Segoe UI", system-ui, Arial, sans-serif;
+  --lang-bg: var(--graphite); --lang-fg: var(--plaster); --lang-line: var(--graphite);
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--plaster); color: var(--graphite); font: 17px/1.6 var(--sans); }
+img { display: block; max-width: 100%; }
+a, button { color: inherit; }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+h1, h2, h3 { font-family: var(--din); font-weight: 600; margin: 0; line-height: 1.08; }
+h2 { font-size: clamp(30px, 3.6vw, 44px); margin-bottom: 28px; }
+section { padding-inline: clamp(20px, 5vw, 72px); }
+
+.top { display: flex; justify-content: space-between; align-items: center; padding: 20px clamp(20px, 5vw, 72px); }
+.brand { font: 700 26px/1 var(--din); text-decoration: none; display: flex; align-items: center; gap: 10px; }
+.brand::before { content: ""; width: 22px; height: 22px; border: 3px solid var(--graphite); border-top-color: var(--tape); }
+
+/* первый экран: заголовок слева, калькулятор с планом справа */
+.hero { display: grid; grid-template-columns: 1fr 1.05fr; grid-template-rows: auto 1fr; gap: clamp(24px, 2.6vw, 40px) clamp(28px, 5vw, 80px); padding-top: 8px; padding-bottom: clamp(56px, 8vw, 110px); }
+.hero-text { padding-top: 24px; }
+/* готовая гостиная занимает место под текстом до низа калькулятора и уходит в левый край экрана */
+.hero-photo { width: calc(100% + clamp(20px, 5vw, 72px)); max-width: none; margin-left: calc(-1 * clamp(20px, 5vw, 72px)); height: 0; min-height: 100%; object-fit: cover; object-position: 60% 70%; }
+.calc { grid-column: 2; grid-row: 1 / 3; }
+.hero h1 { font-size: clamp(40px, min(5.2vw, 8.6vh), 70px); letter-spacing: -.01em; margin-bottom: 20px; }
+.hero-text p { max-width: 46ch; margin: 0 0 16px; }
+.hint { display: inline-block; font-size: 15px; color: var(--gray); border-left: 4px solid var(--tape); padding-left: 12px; }
+
+/* калькулятор целиком помещается на первый экран: лишнюю или недостающую высоту берёт на себя план */
+.calc { display: flex; flex-direction: column; height: calc(100vh - 96px); min-height: 530px; max-height: 860px; }
+.calc { background: var(--paper); border: 1.5px solid #D3D1C8; border-radius: 4px; padding: 16px 20px 14px; }
+.plan { width: 100%; flex: 1 1 0; min-height: 0; display: block; margin-bottom: 8px; background-color: #F4F6F8;
+  background-image: linear-gradient(rgba(47, 93, 138, .09) 1px, transparent 1px), linear-gradient(90deg, rgba(47, 93, 138, .09) 1px, transparent 1px);
+  background-size: 18px 18px; border-radius: 2px; }
+.plan text { font-family: var(--din); }
+.field { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 4px 16px; margin: 4px 0; }
+.field label { font-weight: 600; }
+.num { font: 600 20px/1 var(--din); white-space: nowrap; }
+.num input { width: 4.6em; height: 40px; margin-right: 4px; padding: 0 10px; font: inherit; text-align: right; color: inherit; background: #fff; border: 1.5px solid var(--graphite); border-radius: 3px; }
+.field input[type=range] { grid-column: 1 / -1; width: 100%; margin: 4px 0 0; accent-color: var(--graphite); }
+.field small { grid-column: 1 / -1; font-size: 13px; line-height: 1.4; color: var(--gray); }
+.kinds { border: 0; padding: 0; margin: 8px 0 4px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.kinds legend { font-weight: 600; padding: 0; margin-bottom: 4px; }
+.kinds label { position: relative; display: grid; gap: 2px; padding: 8px 12px; border: 1.5px solid #CFCDC4; border-radius: 3px; cursor: pointer; font-size: 15px; line-height: 1.25; min-width: 0; }
+.kinds input { position: absolute; opacity: 0; }
+.kinds label:has(input:checked) { border-color: var(--graphite); background: var(--graphite); color: var(--paper); }
+.kinds label:has(input:focus-visible) { outline: 3px solid var(--blue); outline-offset: 2px; }
+.kinds small, .check small { color: var(--gray); font-size: 13px; }
+.kinds label:has(input:checked) small { color: var(--tape); }
+.check { display: flex; align-items: center; gap: 8px; margin: 6px 0 10px; font-size: 15px; cursor: pointer; }
+.check input { width: 18px; height: 18px; accent-color: var(--graphite); }
+.result > div { min-width: 13.5em; }
+#days { display: block; }
+.result { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 14px; border-top: 2px solid var(--graphite); padding-top: 10px; }
+.res-lbl { display: block; font-size: 14px; color: var(--gray); }
+#total { display: block; font: 700 clamp(32px, 3.4vw, 42px)/1.1 var(--din); }
+#days { font-size: 15px; }
+.btn { display: inline-block; font: 600 16px/1 var(--sans); padding: 15px 18px; border-radius: 3px; background: var(--tape); color: var(--graphite); text-decoration: none; }
+.btn:hover { background: #E2B11F; }
+.res-note { margin: 8px 0 0; font-size: 14px; color: var(--gray); }
+
+.ba { padding-block: clamp(56px, 8vw, 100px); background: var(--graphite); color: var(--plaster); }
+.ba-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.ba figure { position: relative; margin: 0; }
+.ba img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.ba figcaption { position: absolute; left: 0; top: 0; font: 600 16px/1 var(--din); padding: 10px 14px; background: var(--plaster); color: var(--graphite); }
+.ba figcaption.after { background: var(--tape); }
+
+.services { padding-block: clamp(56px, 8vw, 100px); max-width: 1240px; margin: 0 auto; }
+.sv-list article { display: grid; grid-template-columns: 220px 1fr; gap: 28px; align-items: center; padding: 18px 0; border-top: 1.5px solid #CFCDC4; }
+.sv-list article:last-child { border-bottom: 1.5px solid #CFCDC4; }
+.sv-list img { width: 220px; aspect-ratio: 16 / 10; object-fit: cover; }
+.sv-list .stack { align-items: center; }
+.sv-list h3 { font-size: clamp(24px, 2.4vw, 30px); margin-bottom: 4px; }
+.sv-list p { margin: 0; color: var(--gray); }
+
+/* шаги — на ленте рулетки, это настоящий порядок работ */
+.steps { padding-bottom: clamp(56px, 8vw, 100px); max-width: 1240px; margin: 0 auto; }
+.tape { list-style: none; margin: 0; padding: 0; counter-reset: step; display: grid; grid-template-columns: repeat(4, 1fr); }
+.tape li { counter-increment: step; min-width: 0; padding-right: 20px; }
+.tape li::before { content: counter(step); display: block; font: 700 22px/1 var(--din); padding: 12px 12px 22px; margin-bottom: 16px; background-color: var(--tape);
+  background-image: repeating-linear-gradient(90deg, var(--graphite) 0 2px, transparent 2px 12px); background-size: 100% 10px; background-repeat: no-repeat; background-position: bottom left; margin-right: -20px; }
+.tape b { display: block; font: 600 22px/1.2 var(--din); margin-bottom: 4px; }
+.tape li > span { display: block; color: var(--gray); }
+
+.foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; padding: 26px clamp(20px, 5vw, 72px) 84px; border-top: 1.5px solid #CFCDC4; font-size: 15px; color: var(--gray); }
+.foot a { color: var(--graphite); font-weight: 600; }
+
+@media (max-width: 900px) {
+  .hero { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }
+  .calc { grid-column: 1; grid-row: auto; height: auto; min-height: 0; max-height: none; }
+  .plan { flex: none; height: 200px; }
+  .hero-photo { order: 1; width: calc(100% + 2 * clamp(20px, 5vw, 72px)); height: 56vw; min-height: 0; margin-bottom: calc(-1 * clamp(56px, 8vw, 110px)); }
+  .hero-text { padding-top: 0; }
+  .tape { grid-template-columns: 1fr 1fr; row-gap: 28px; }
+}
+@media (max-width: 560px) {
+  .calc { padding: 16px 14px; margin-inline: -6px; }
+  .kinds { grid-template-columns: 1fr; }
+  .ba-grid { grid-template-columns: 1fr; }
+  .sv-list article { grid-template-columns: 110px 1fr; gap: 16px; }
+  .sv-list img { width: 110px; }
+  .tape { grid-template-columns: 1fr; }
+  .result .btn { width: 100%; text-align: center; }
+}
+@media (max-width: 345px) { .brand { font-size: 20px; gap: 7px; white-space: nowrap; } .hero h1 { font-size: 29px; } .sv-list article { grid-template-columns: 76px 1fr; gap: 12px; } .sv-list img { width: 76px; } .sv-list h3 { font-size: 21px; } .sv-list p { font-size: 15.5px; } }
