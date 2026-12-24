@@ -1,0 +1,109 @@
+/* Кофейня «Արագած»: меню-доска на первом экране, ереванский розовый туф, узкий шрифт как на доске */
+:root {
+  --espresso: #241A15;
+  --tuff: #E7C1B1;
+  --milk: #FBF4EE;
+  --crema: #C98A4B;
+  --snow: #A9C1D3;
+  --ink: #2E211B;
+  --board: "Bahnschrift SemiCondensed", "Bahnschrift", "Segoe UI", system-ui, sans-serif;
+  --text: "Segoe UI", system-ui, Arial, sans-serif;
+  --lang-bg: var(--milk); --lang-fg: var(--espresso); --lang-line: var(--milk);
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--milk); color: var(--ink); font: 17px/1.6 var(--text); }
+img { display: block; max-width: 100%; }
+a, button { color: inherit; }
+:focus-visible { outline: 3px solid var(--snow); outline-offset: 3px; }
+h1, h2 { font-family: var(--board); font-weight: 600; line-height: 1.05; margin: 0; }
+h2 { font-size: clamp(30px, 3.6vw, 44px); }
+
+/* шапка лежит на доске: светлые буквы */
+.top { position: absolute; z-index: 5; top: 0; right: 0; width: 44%; display: flex; align-items: center; justify-content: space-between; padding: 22px clamp(20px, 3vw, 44px); color: var(--milk); }
+.brand { font: 600 28px/1 var(--board); text-decoration: none; letter-spacing: .01em; }
+
+/* первый экран: фото зала + меню-доска */
+.hero { display: grid; grid-template-columns: 56% 44%; min-height: min(100vh, 860px); }
+.hero-photo { position: relative; margin: 0; overflow: hidden; }
+.hero-photo img { width: 100%; height: 100%; object-fit: cover; }
+.hero-photo figcaption { position: absolute; left: 0; bottom: 0; max-width: 560px; background: var(--milk); padding: 28px clamp(20px, 3vw, 40px) 30px; }
+.hero-photo h1 { font-size: clamp(34px, 4.2vw, 58px); margin-bottom: 12px; }
+.hero-photo p { margin: 0; max-width: 46ch; }
+
+.board { background: var(--espresso); color: var(--milk); padding: 96px clamp(20px, 3vw, 44px) 36px; display: flex; flex-direction: column; }
+.board h2 { font-size: clamp(54px, 6vw, 88px); line-height: .9; color: var(--tuff); margin-bottom: 22px; }
+.tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 18px; }
+.tab { font: 600 17px/1 var(--board); padding: 10px 16px; border: 1.5px solid rgba(251, 244, 238, .35); border-radius: 4px; background: none; cursor: pointer; }
+.tab.on { background: var(--milk); color: var(--espresso); border-color: var(--milk); }
+.items { list-style: none; margin: 0; padding: 0; font: 400 21px/1.3 var(--board); }
+.items li { display: flex; align-items: baseline; gap: 10px; padding: 11px 0; }
+/* точки до цены рисует каждый язык сам, поэтому они начинаются сразу после названия */
+.items li > span { flex: 1; min-width: 0; }
+.items .stack { display: grid; }
+.items .ln { display: flex; align-items: last baseline; gap: 10px; }
+.items .ln::after { content: ""; flex: 1; border-bottom: 2px dotted rgba(251, 244, 238, .3); min-width: 20px; }
+.items b { color: var(--crema); font-weight: 600; font-variant-numeric: tabular-nums; }
+/* все вкладки меню в одной ячейке: доска не меняет высоту */
+.panels { display: grid; }
+.panels .items { grid-area: 1 / 1; }
+.panels .items[hidden] { display: block; visibility: hidden; }
+.board-note { margin: auto 0 0; padding-top: 22px; font-size: 15px; color: rgba(251, 244, 238, .75); }
+
+/* «открыто сейчас» */
+.now { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; background: var(--tuff); padding: 22px clamp(20px, 4vw, 56px); }
+.status { margin: 0; font: 600 22px/1.2 var(--board); display: flex; align-items: center; gap: 10px; }
+.status::before { content: ""; width: 12px; height: 12px; border-radius: 50%; background: #8E5B4A; }
+.status.open::before { background: #2F7A4A; box-shadow: 0 0 0 4px rgba(47, 122, 74, .2); }
+.now .addr { margin: 0; }
+.now-btns { margin-left: auto; display: flex; gap: 10px; flex-wrap: wrap; }
+.btn { display: inline-block; font: 600 16px/1 var(--text); padding: 14px 20px; border-radius: 4px; background: var(--espresso); color: var(--milk); text-decoration: none; }
+.btn.ghost { background: none; color: var(--espresso); box-shadow: inset 0 0 0 1.5px var(--espresso); }
+.btn:hover { background: #3A2B23; color: var(--milk); }
+
+/* фото разного размера */
+.photos { display: grid; grid-template-columns: 1.6fr 1fr; grid-template-rows: 1fr 1fr; gap: 10px; padding: 10px; height: min(78vh, 700px); }
+.photos figure { position: relative; margin: 0; overflow: hidden; }
+.photos .ph-big { grid-row: span 2; }
+.photos img { width: 100%; height: 100%; object-fit: cover; }
+.photos figcaption { position: absolute; left: 12px; bottom: 12px; background: var(--milk); padding: 6px 12px; border-radius: 3px; font-size: 15px; }
+
+.about { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 5vw, 80px); align-items: center; padding: clamp(56px, 8vw, 110px) clamp(20px, 4vw, 56px); max-width: 1280px; margin: 0 auto; }
+.about h2 { margin-bottom: 18px; max-width: 16ch; }
+.about-text > p { max-width: 52ch; margin: 0 0 26px; }
+.feats { margin: 0; }
+.feats dt { font: 600 21px/1.2 var(--board); margin-top: 16px; }
+.feats dd { margin: 2px 0 0; color: #6A5449; }
+.about img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 2px; }
+
+.visit { display: grid; grid-template-columns: 1fr 1.3fr; gap: clamp(24px, 4vw, 60px); align-items: center; background: var(--espresso); color: var(--milk); padding: clamp(48px, 7vw, 90px) clamp(20px, 4vw, 56px); }
+.visit h2 { color: var(--tuff); margin-bottom: 12px; }
+.visit .btn { margin-top: 24px; color: var(--milk); box-shadow: inset 0 0 0 1.5px var(--tuff); }
+.hours { border-collapse: collapse; font: 400 21px/1.4 var(--board); margin-top: 14px; }
+.hours td { padding: 6px 28px 6px 0; }
+.hours td + td { color: var(--crema); font-variant-numeric: tabular-nums; }
+.map { position: relative; margin: 0; }
+.map svg { display: block; width: 100%; height: clamp(320px, 32vw, 460px); border-radius: 4px; }
+.map-names { font: 600 17px var(--board); fill: var(--ink); text-anchor: middle; paint-order: stroke; stroke: var(--milk); stroke-width: 4px; stroke-linejoin: round; }
+.map-names .start { text-anchor: start; }
+.map-names .here { font-size: 19px; }
+.pin path { fill: var(--espresso); stroke: var(--milk); stroke-width: 2.5; }
+.pin circle { fill: var(--crema); }
+.map figcaption { position: absolute; right: 0; bottom: 0; padding: 2px 8px; background: rgba(251, 244, 238, .85); color: var(--ink); font-size: 12px; border-radius: 4px 0 4px 0; }
+
+.foot { padding: 26px clamp(20px, 4vw, 56px) 80px; font-size: 14px; color: #6A5449; }
+
+@media (max-width: 860px) {
+  .top { position: static; width: auto; background: var(--espresso); }
+  .hero { grid-template-columns: 1fr; min-height: 0; }
+  .hero-photo figcaption { position: static; max-width: none; }
+  .hero-photo img { height: 46vh; min-height: 280px; }
+  .board { padding-top: 34px; }
+  .now-btns { margin-left: 0; }
+  .photos { grid-template-columns: 1fr 1fr; grid-template-rows: auto auto; height: auto; }
+  .photos .ph-big { grid-column: span 2; grid-row: auto; }
+  .photos img { height: auto; aspect-ratio: 1; }
+  .photos .ph-big img { aspect-ratio: 4 / 3; }
+  .photos figcaption { position: static; border-radius: 0; background: none; padding: 6px 2px 0; font-size: 14px; }
+  .about, .visit { grid-template-columns: 1fr; }
+  .about img { aspect-ratio: 4 / 3; }
+}

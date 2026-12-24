@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; base-uri 'self'; form-action 'none'">
+  <title>Սրճարան «Արագած» — Երևան</title>
+  <meta name="description" content="Սրճարան Երևանի կենտրոնում՝ սեփական բովում, նախաճաշ ամբողջ օրը, թարմ թխվածք։">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../stack.css">
+  <link rel="stylesheet" href="../demo.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <a class="brand" href="#" data-i18n="brand">Արագած</a>
+  <div class="lang" role="group" aria-label="Language">
+    <button data-lang="hy" class="on">ՀԱՅ</button><button data-lang="ru">РУС</button><button data-lang="en">ENG</button>
+  </div>
+</header>
+
+<section class="hero">
+  <figure class="hero-photo">
+    <img src="img/hero.jpg" alt="">
+    <figcaption data-stack>
+      <h1 data-i18n="title">Սուրճ, որը ուզում ես խմել մինչև վերջին կումը</h1>
+      <p data-i18n="sub">Հատիկը բովում ենք ինքներս՝ ամեն շաբաթ։ Նախաճաշ ամբողջ օրը, թարմ թխվածք՝ առավոտյան 9-ին։</p>
+    </figcaption>
+  </figure>
+
+  <div class="board" id="menu">
+    <h2 data-i18n="menuTitle">Մենյու</h2>
+    <div class="tabs" role="tablist">
+      <button class="tab on" data-tab="coffee" role="tab" aria-selected="true" data-i18n="tab1">Սուրճ</button>
+      <button class="tab" data-tab="food" role="tab" aria-selected="false" data-i18n="tab2">Նախաճաշ</button>
+      <button class="tab" data-tab="sweet" role="tab" aria-selected="false" data-i18n="tab3">Թխվածք</button>
+    </div>
+    <div class="panels">
+    <ul class="items" data-panel="coffee">
+      <li><span data-i18n="c1">Էսպրեսո</span><b>700</b></li>
+      <li><span data-i18n="c2">Ամերիկանո</span><b>900</b></li>
+      <li><span data-i18n="c3">Կապուչինո</span><b>1 200</b></li>
+      <li><span data-i18n="c4">Ֆլեթ ուայթ</span><b>1 400</b></li>
+      <li><span data-i18n="c5">Ռաֆ հալվայով</span><b>1 600</b></li>
+      <li><span data-i18n="c6">Հայկական սուրճ՝ ջեզվեով</span><b>800</b></li>
+    </ul>
+    <ul class="items" data-panel="food" hidden>
+      <li><span data-i18n="f1">Ձվածեղ կանաչիով և պանրով</span><b>2 200</b></li>
+      <li><span data-i18n="f2">Սիրնիկներ թթվասերով</span><b>2 400</b></li>
+      <li><span data-i18n="f3">Լավաշով ռոլ՝ պանրով և կանաչիով</span><b>1 900</b></li>
+      <li><span data-i18n="f4">Վարսակի շիլա հատապտուղներով</span><b>1 800</b></li>
+    </ul>
+    <ul class="items" data-panel="sweet" hidden>
+      <li><span data-i18n="p1">Կրուասան</span><b>900</b></li>
+      <li><span data-i18n="p2">Տնական գաթա</span><b>1 000</b></li>
+      <li><span data-i18n="p3">Չիզքեյք</span><b>1 800</b></li>
+      <li><span data-i18n="p4">Փախլավա, 2 հատ</span><b>1 200</b></li>
+    </ul>
+    </div>
+    <p class="board-note" data-stack><span data-i18n="cur">Գները՝ դրամով (֏)։</span> <span data-i18n="promoT">Մինչև 11:00՝ կրուասան և կապուչինո 1&nbsp;900&nbsp;֏։</span></p>
+  </div>
+</section>
+
+<section class="now">
+  <p class="status" id="status" aria-live="polite"></p>
+  <p class="addr" data-i18n="addr">Պուշկինի փողոց, Երևան</p>
+  <div class="now-btns">
+    <a class="btn" href="#visit" data-i18n="call">Զանգել</a>
+    <a class="btn ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Pushkin+Street+Yerevan" target="_blank" rel="noopener" data-i18n="maps">Բացել քարտեզում</a>
+  </div>
+</section>
+
+<section class="photos">
+  <figure class="ph-big"><img src="img/latte.jpg" alt="" loading="lazy"><figcaption data-i18n="s1">Լատտե-արտ՝ ամեն բաժակում</figcaption></figure>
+  <figure><img src="img/croissant.jpg" alt="" loading="lazy"><figcaption data-i18n="s2">Կրուասաններ՝ մեր փռից</figcaption></figure>
+  <figure><img src="img/barista.jpg" alt="" loading="lazy"><figcaption data-i18n="s3">Բարիստան հիշում է ձեր սիրելի սուրճը</figcaption></figure>
+</section>
+
+<section class="about">
+  <div class="about-text" data-stack>
+    <h2 data-i18n="aboutTitle">Տեղ, որտեղ ուզում ես մի քիչ էլ մնալ</h2>
+    <p data-i18n="aboutText">Լույս, փափուկ բազմոցներ, վարդակ ամեն սեղանի մոտ և արագ Wi-Fi։ Եկեք աշխատելու, հանդիպելու կամ պարզապես սուրճ խմելու։</p>
+    <dl class="feats">
+      <dt data-i18n="w1">Սեփական բովում</dt><dd data-i18n="w1t">Եթովպիա և Կոլումբիա՝ բովում ենք երկուշաբթի օրերին</dd>
+      <dt data-i18n="w2">Վարդակ ամեն սեղանի մոտ</dt><dd data-i18n="w2t">Արագ Wi-Fi․ կարելի է աշխատել ամբողջ օրը</dd>
+      <dt data-i18n="w3">Սուրճ՝ տանելու 3 րոպեում</dt><dd data-i18n="w3t">Պատվիրեք զանգով և վերցրեք առանց հերթի</dd>
+    </dl>
+  </div>
+  <img src="img/hall.jpg" alt="" loading="lazy">
+</section>
+
+<section id="visit" class="visit">
+  <div>
+    <h2 data-i18n="visitTitle">Ինչպես գտնել մեզ</h2>
+    <p class="addr" data-i18n="addr">Պուշկինի փողոց, Երևան</p>
+    <table class="hours">
+      <tr><td data-i18n="d1">Երկ–Ուրբ</td><td>8:00–22:00</td></tr>
+      <tr><td data-i18n="d2">Շաբ–Կիր</td><td>9:00–23:00</td></tr>
+    </table>
+    <a class="btn ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Pushkin+Street+Yerevan" target="_blank" rel="noopener" data-i18n="maps">Բացել քարտեզում</a>
+  </div>
+  <figure class="map">
+    <svg viewBox="0 0 640 420" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Պուշկինի փողոց, Երևան">
+      <image href="img/map.svg" width="640" height="420"/>
+      <g class="map-names">
+        <text x="365" y="35" data-i18n="mOpera">Օպերա</text>
+        <text x="289" y="372" data-i18n="mSquare">Հանրապետության հրապարակ</text>
+        <text x="372" y="172" class="start" data-i18n="mNorth">Հյուսիսային պող.</text>
+        <text transform="translate(212 74) rotate(42.5)" class="here" data-i18n="mStreet">Պուշկինի փողոց</text>
+      </g>
+      <g class="pin" transform="translate(302 165)">
+        <path d="M0 0C-7-13-19-20-19-34a19 19 0 0 1 38 0C19-20 7-13 0 0Z"/><circle cy="-34" r="7.5"/>
+      </g>
+    </svg>
+    <figcaption><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a></figcaption>
+  </figure>
+</section>
+
+<footer class="foot" data-i18n="foot">Սրճարան «Արագած»։ Կայքը՝ Webjoi</footer>
+<a class="back-pill" href="../../index.html#works">← Webjoi</a>
+<script src="dict.js"></script>
+<script src="../../stack.js"></script>
+<script src="../common.js"></script>
+<script src="tabs.js"></script>
+<script src="status.js"></script>
+</body>
+</html>
