@@ -139,6 +139,8 @@ function updateMessage() {
     a.hidden = !value && !(noContacts && key === "whatsapp");
     a.href = LINKS[key](value, text);
   });
+  const by = ["telegram", "whatsapp", "email"].find((k) => CONTACTS[k].trim()) || "whatsapp";
+  $("[data-ask]").href = LINKS[by](CONTACTS[by].trim(), DICT[store.lang].ask);
 }
 
 function message(lang) {

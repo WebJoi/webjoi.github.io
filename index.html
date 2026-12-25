@@ -6,7 +6,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; frame-src 'self'; base-uri 'self'; form-action 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Webjoi: сайты для малого бизнеса, макет первого экрана бесплатно</title>
-  <meta name="description" content="Կայքեր փոքր բիզնեսի համար, առաջին էկրանի մակետն անվճար։ Сайты для малого бизнеса в Армении от $150, макет первого экрана бесплатно. Websites for small business.">
+  <meta name="description" content="Կայքեր փոքր բիզնեսի համար, առաջին էկրանի մակետն անվճար։ Сайты для малого бизнеса в Армении от $150, макет первого экрана бесплатно. Видео и 3D. Websites, video and 3D for small business.">
   <meta name="theme-color" content="#0A2228">
   <meta property="og:title" content="Webjoi: կայքեր փոքր բիզնեսի համար">
   <meta property="og:description" content="Նախ կտեսնեք ձեր կայքը, հետո կորոշեք՝ վճարել, թե ոչ։">
@@ -25,6 +25,7 @@
   <script src="i18n.js" defer></script>
   <script src="stack.js" defer></script>
   <script src="main.js" defer></script>
+  <script src="lab.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#works" data-i18n="skip">К содержимому</a>
@@ -35,6 +36,7 @@
     <a class="logo" href="#top">webjoi</a>
     <nav class="nav" aria-label="Разделы" data-i18n-aria="navL">
       <a href="#works" data-i18n="nav1">Работы</a>
+      <a href="#video" data-i18n="nav5">Видео и 3D</a>
       <a href="#how" data-i18n="nav2">Как это идёт</a>
       <a href="#prices" data-i18n="nav3">Цены</a>
       <a href="#faq" data-i18n="nav4">Вопросы</a>
@@ -82,6 +84,34 @@
       <img class="mini" data-shot="repair" src="assets/home/repair-ru.jpg" width="600" height="1298" loading="lazy" alt="">
     </article>
     <p class="note" data-i18n="note">«Концепт» значит, что сайт сделан для примера. Работы для клиентов появятся здесь с их разрешения.</p>
+  </section>
+
+  <section class="lab" id="video" aria-labelledby="videoH">
+    <div class="lab-top" data-stack><h2 id="videoH" data-i18n="vH">Не только сайты: видео и 3D</h2><p data-i18n="vP">Сайт, приложение, 3D, ролик и звук в одном месте. Не нужно искать пятерых.</p></div>
+    <div class="lab-view">
+      <div class="stage" data-stage>
+        <img src="engine/poster.jpg" width="1200" height="1200" loading="lazy" alt="3D-модель двигателя в разрезе" data-i18n-alt="eAlt">
+        <button type="button" class="back" data-engine-back data-i18n="eBack" hidden>Показать весь двигатель</button>
+      </div>
+      <button type="button" class="btn" data-engine-go data-i18n="eGo">Разобрать двигатель</button>
+      <div class="mix" data-mix hidden><span aria-hidden="true" data-i18n="eOn">Собран</span><input type="range" min="0" max="100" value="0" data-explode aria-label="Разобрать или собрать двигатель" data-i18n-aria="eMix"><span aria-hidden="true" data-i18n="eOff">Разобран</span></div>
+    </div>
+    <div class="lab-info">
+      <div class="part" aria-live="polite"><h3 data-part-name></h3><p data-part-text></p></div>
+      <div class="parts" role="group" aria-label="Детали двигателя" data-i18n-aria="eList" data-parts></div>
+    </div>
+  </section>
+
+  <section class="clips">
+    <article class="clip-lucy">
+      <div class="clip"><video src="assets/video/lucy.mp4" poster="assets/video/lucy.jpg" width="1120" height="630" muted loop playsinline preload="none" aria-label="Робот-дом бросает мяч, волк возвращает его девочке" data-i18n-aria="lAlt"></video><button type="button" class="play" data-i18n-aria="clipBtn" aria-label="Остановить или запустить видео"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path class="i-play" d="M8 5v14l11-7z"/><path class="i-stop" d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button></div>
+      <div data-stack><h3 data-i18n="lH">Мультсериал «Люси и&nbsp;Кровлик»</h3><p data-i18n="lP">Наш собственный мультик про девочку и дом-робота. Серию «Пропал мяч» на YouTube посмотрели больше 33&nbsp;000 раз. Такого героя придумаем и для вашего дела.</p><a href="https://youtu.be/sGzTQfAnJUQ" target="_blank" rel="noopener" data-i18n="lA">Смотреть серию на YouTube</a><span class="concept" data-i18n="lM">Сделали сценарий, героев, 3D, анимацию, монтаж и звук</span></div>
+    </article>
+    <article class="clip-sugar">
+      <div class="clip"><video src="assets/video/sugar.mp4" poster="assets/video/sugar.jpg" width="540" height="960" muted loop playsinline preload="none" aria-label="Надкушенный пончик в десять вечера и голодный желудок в семь утра" data-i18n-aria="sAlt"></video><button type="button" class="play" data-i18n-aria="clipBtn" aria-label="Остановить или запустить видео"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path class="i-play" d="M8 5v14l11-7z"/><path class="i-stop" d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button></div>
+      <div data-stack><h3 data-i18n="sH">Ролик «Сахар на&nbsp;ночь»</h3><p data-i18n="sP">Почему после сладкого на ночь утром хочется есть. Пончик и грустный желудок объясняют это без терминов. Так же просто покажем вашу услугу или товар.</p><span class="concept" data-i18n="sM">Сделали сценарий, 3D, анимацию, монтаж и звук</span></div>
+    </article>
+    <div class="ask"><p data-i18n="more">Ещё пишем тексты на армянском, русском и английском, делаем чат-&#8288;ботов, баннеры и аватары.</p><a class="btn" data-ask target="_blank" rel="noopener" data-i18n="askB">Обсудить ролик или 3D</a></div>
   </section>
 
   <section class="how" id="how">
