@@ -367,8 +367,21 @@ function effects(th,t){
 
   // Считаем кадры, только пока двигатель виден на экране
   let last = 0, id = 0, seen = false;
+  // Слабый телефон не успевает: считаем кадры и сначала рисуем меньше точек, затем убираем тени
+  let ratio = Math.min(devicePixelRatio, 2), count = 0, since = 0;
+  function ease(now) {
+    if (!count++) { since = now; return; }
+    if (count < 30) return;
+    const slow = (now - since) / (count - 1) > 30; // меньше 33 кадров в секунду
+    count = 0;
+    if (!slow) return;
+    if (ratio > 1) { ratio = Math.max(1, ratio - .5); renderer.setPixelRatio(ratio); resizeOnly(); }
+    else if (key.castShadow) key.castShadow = false;
+  }
+  const resizeOnly = () => renderer.setSize(stage.clientWidth, stage.clientHeight, false);
   function loop(now) {
     id = requestAnimationFrame(loop);
+    ease(now);
     draw(Math.min(.05, (now - last) / 1000));
     last = now;
   }
@@ -376,7 +389,7 @@ function effects(th,t){
     if (e.isIntersecting === seen) return;
     seen = e.isIntersecting;
     cancelAnimationFrame(id);
-    if (seen) { last = performance.now(); id = requestAnimationFrame(loop); }
+    if (seen) { last = performance.now(); count = 0; id = requestAnimationFrame(loop); }
   }).observe(stage);
 
   // ---------- Нажатие на деталь ----------
