@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; frame-src 'self'; base-uri 'self'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>3D и видео для бизнеса. Webjoi</title>
+  <meta name="description" content="3D և վիդեո փոքր բիզնեսի համար։ 3D и видео для бизнеса в Армении: двигатель, который можно разобрать, окно в разрезе, мультсериал. 3D and video for small business.">
+  <meta name="theme-color" content="#0A2228">
+  <meta property="og:title" content="Webjoi: 3D և վիդեո">
+  <meta property="og:description" content="Շարժիչ, որը կարելի է բաժանել մասերի, պատուհան՝ կտրվածքով, և մուլտսերիալ։">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Webjoi">
+  <meta property="og:locale" content="hy_AM">
+  <meta property="og:url" content="https://webjoi.github.io/3d/index.html">
+  <meta property="og:image" content="https://webjoi.github.io/assets/home/door-3d.jpg">
+  <meta property="og:image:width" content="1400">
+  <meta property="og:image:height" content="1000">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://webjoi.github.io/3d/index.html">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../stack.css">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="3d.css">
+  <script src="text.js" defer></script>
+  <script src="../stack.js" defer></script>
+  <script src="../base.js" defer></script>
+  <script src="3d.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#engine" data-i18n="skip">К содержимому</a>
+
+<div class="front" id="top">
+  <header class="top">
+    <a class="logo" href="../index.html">webjoi</a>
+    <nav class="nav" aria-label="Разделы" data-i18n-aria="navL">
+      <a href="../index.html#works" data-i18n="nav1">Сайты</a>
+      <a href="#top" aria-current="page" data-i18n="nav5">3D и видео</a>
+      <a class="far" href="../index.html#how" data-i18n="nav2">Как это идёт</a>
+      <a href="#prices" data-i18n="nav3">Цены</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Լեզու, язык, language">
+      <button type="button" data-lang="hy" lang="hy" aria-label="Հայերեն">ՀԱՅ</button><button type="button" data-lang="ru" lang="ru" aria-label="Русский">РУС</button><button type="button" data-lang="en" lang="en" aria-label="English">ENG</button>
+    </div>
+  </header>
+  <div class="front-text">
+    <h1 data-i18n="h1">3D и видео, которые объясняют за вас</h1>
+    <p data-i18n="lead">Один товар лучше показать точно, другой с улыбкой. Вот пять наших работ, и подача у каждой своя.</p>
+  </div>
+  <!-- Пять работ от ночи к дню: в этом же порядке идут сцены ниже -->
+  <nav class="strips" aria-label="Работы" data-i18n-aria="stripsL">
+    <a href="#engine" class="st-engine"><img src="../assets/home/engine-tall.jpg" width="820" height="1345" alt=""><span data-i18n="x1">Точно</span></a>
+    <a href="#window" class="st-window"><img src="../assets/video/window.jpg" width="720" height="1280" alt=""><span data-i18n="x2">Наглядно</span></a>
+    <a href="#can" class="st-can"><img src="../assets/video/can.jpg" width="864" height="1080" alt=""><span data-i18n="x5">Вкусно</span></a>
+    <a href="#sugar" class="st-sugar"><img src="../assets/video/sugar.jpg" width="540" height="960" alt=""><span data-i18n="x3">С юмором</span></a>
+    <a href="#lucy" class="st-lucy"><img src="../assets/video/lucy.jpg" width="1120" height="630" alt=""><span data-i18n="x4">Как мультфильм</span></a>
+  </nav>
+</div>
+
+<main>
+  <section class="scene s-engine" id="engine">
+    <div class="say3" data-stack><h2 data-i18n="aH">Автосервис показывает, что внутри мотора</h2><p data-i18n="aP">Клиент нажимает на деталь и понимает, что ему чинят. Такую модель можно поставить на сайт техники, мебели или инструмента.</p><span class="made" data-i18n="aM">Концепт сайта автосервиса. Модель, анимацию и сайт сделали мы</span></div>
+    <div class="garage">
+      <div class="garage-top"><b data-i18n="gName">Ритм</b><span data-i18n="gSub">Автосервис в Ереване</span></div>
+      <div class="garage-view">
+        <div class="stage" data-stage>
+          <img src="../engine/poster-light.jpg" width="1200" height="1200" loading="lazy" alt="3D-модель двигателя в разрезе" data-i18n-alt="eAlt">
+          <button type="button" class="back" data-engine-back data-i18n="eBack" hidden>Показать весь двигатель</button>
+        </div>
+        <button type="button" class="btn" data-engine-go data-i18n="eGo">Разобрать двигатель</button>
+        <div class="mix" data-mix hidden><span aria-hidden="true" data-i18n="eOn">Собран</span><input type="range" min="0" max="100" value="0" data-explode aria-label="Разобрать или собрать двигатель" data-i18n-aria="eMix"><span aria-hidden="true" data-i18n="eOff">Разобран</span></div>
+      </div>
+      <div class="garage-info">
+        <div class="part" aria-live="polite"><h3 data-part-name></h3><p data-part-text></p></div>
+        <div class="parts" role="group" aria-label="Детали двигателя" data-i18n-aria="eList" data-parts></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="scene s-window" id="window">
+    <div class="say3" data-stack><h2 data-i18n="wH">Окно, которое видно изнутри</h2><p data-i18n="wP">Снаружи два окна одинаковые. За 20 секунд покупатель видит разницу и понимает, за что платит. Так же можно показать дверь, утепление или любую технику.</p><span class="made" data-i18n="wM">Концепт ролика для оконной компании. Сценарий, 3D, анимацию и монтаж сделали мы</span></div>
+    <div class="clip tall" data-film="window"><video src="../assets/video/window.mp4" poster="../assets/video/window.jpg" width="720" height="1280" muted loop playsinline preload="none" aria-label="Два одинаковых окна зимой, затем одно из них в разрезе" data-i18n-aria="wAlt"></video><p class="sub" data-sub></p><button type="button" class="play" data-i18n-aria="clipBtn" aria-label="Остановить или запустить видео"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path class="i-play" d="M8 5v14l11-7z"/><path class="i-stop" d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button></div>
+  </section>
+
+  <section class="scene s-can" id="can">
+    <div class="say3" data-stack><h2 data-i18n="bH">Банка, которую хочется взять</h2><p data-i18n="bP">Камера спускается по склону горы на этикетке, показывает состав и возвращается к названию. Так можно показать напиток, косметику или сладости, даже если упаковку ещё не напечатали.</p><span class="made" data-i18n="bM">Концепт ролика для холодного кофе. Этикетку, 3D, свет и анимацию сделали мы</span></div>
+    <div class="clip four" data-film="can"><video src="../assets/video/can.mp4" poster="../assets/video/can.jpg" width="864" height="1080" muted loop playsinline preload="none" aria-label="Банка холодного кофе: снежные вершины на этикетке, состав на обороте, затем вся банка на розовом камне" data-i18n-aria="bAlt"></video><p class="sub" data-sub></p><button type="button" class="play" data-i18n-aria="clipBtn" aria-label="Остановить или запустить видео"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path class="i-play" d="M8 5v14l11-7z"/><path class="i-stop" d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button></div>
+  </section>
+
+  <section class="scene s-sugar" id="sugar">
+    <div class="say3" data-stack><h2 data-i18n="sH">Сложное без терминов</h2><p data-i18n="sP">Почему после сладкого на ночь утром хочется есть? Пончик и голодный желудок показывают это сами. Так можно объяснить услугу клиники, аптеки или школы.</p><span class="made" data-i18n="sM">Наш ролик «Сахар на ночь». Сценарий, 3D, анимацию и монтаж сделали мы</span></div>
+    <div class="clip tall" data-film="sugar"><video src="../assets/video/sugar.mp4" poster="../assets/video/sugar.jpg" width="540" height="960" muted loop playsinline preload="none" aria-label="Надкушенный пончик в десять вечера и голодный желудок в семь утра" data-i18n-aria="sAlt"></video><p class="sub" data-sub></p><button type="button" class="play" data-i18n-aria="clipBtn" aria-label="Остановить или запустить видео"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path class="i-play" d="M8 5v14l11-7z"/><path class="i-stop" d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button></div>
+  </section>
+
+  <section class="scene s-lucy" id="lucy">
+    <div class="say3" data-stack><h2 data-i18n="lH">Герой, которого запомнят</h2><p data-i18n="lP">«Люси и&nbsp;Кровлик» — наш мультсериал про девочку и дом-робота. Серию «Пропал мяч» на YouTube посмотрели больше 33&nbsp;000 раз. Такого героя придумаем и для вашего дела.</p><a class="more" href="https://youtu.be/sGzTQfAnJUQ" target="_blank" rel="noopener" data-i18n="lA">Смотреть серию на YouTube</a><span class="made" data-i18n="lM">Сценарий, героев, 3D, анимацию и монтаж сделали мы</span></div>
+    <div class="clip wide" data-film="lucy"><video src="../assets/video/lucy.mp4" poster="../assets/video/lucy.jpg" width="1120" height="630" muted loop playsinline preload="none" aria-label="Робот-дом бросает мяч, волк возвращает его девочке" data-i18n-aria="lAlt"></video><p class="sub" data-sub></p><button type="button" class="play" data-i18n-aria="clipBtn" aria-label="Остановить или запустить видео"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path class="i-play" d="M8 5v14l11-7z"/><path class="i-stop" d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button></div>
+  </section>
+
+  <section class="cost" id="prices">
+    <h2 data-i18n="pH">Сколько это стоит</h2>
+    <p class="cost-lead" data-i18n="pL">Найдите вопрос, который вам знаком. Рядом то, чем мы на него ответим, и цена.</p>
+    <div class="v-list">
+      <details class="v" open>
+        <summary><span class="v-q"><b data-i18n="v1Q">Окна похожи, и покупатель берёт те, что дешевле?</b><span data-i18n="v1W">Ролик про окно с вашим профилем, 20 секунд</span></span><span class="v-sum"><b data-i18n="v1S">110 000 драмов</b><small data-i18n="v1D">около $310</small></span></summary>
+        <div class="v-body">
+          <a class="v-pic" href="#window"><img src="../assets/video/window.jpg" width="720" height="1280" loading="lazy" alt=""><span data-i18n="pEx">Посмотреть пример</span></a>
+          <div class="v-say"><p data-i18n="v1P">Покажем ваш профиль в разрезе: камеры, стеклопакет, уплотнители. Разницу видно без объяснений.</p><p class="v-ask" data-i18n="v1A">Сколько покупателей в месяц уходят, так и не увидев разницы?</p></div>
+          <div class="v-who"><h3 data-i18n="pFor">Кому подходит</h3><p data-i18n="v1F">Тем, кто делает или продаёт окна. Ролик подойдёт для Instagram, сайта и экрана в салоне.</p>
+            <p class="v-note" data-i18n="v1N">Есть и готовый ролик: поставим ваш логотип и телефон за 30 000 драмов, это около $85. Окно в нём обобщённое, и такой же ролик может купить другая компания.</p><a class="btn" data-ask="ask1" target="_blank" rel="noopener" data-i18n="pGo">Обсудить</a></div>
+        </div>
+      </details>
+      <details class="v">
+        <summary><span class="v-q"><b data-i18n="v2Q">Главное в вашем товаре спрятано внутри?</b><span data-i18n="v2W">Ролик с новым сюжетом, 20–30 секунд</span></span><span class="v-sum"><b data-i18n="v2S">от 160 000 драмов</b><small data-i18n="v2D">от $450</small></span></summary>
+        <div class="v-body">
+          <a class="v-pic" href="#window"><img src="../assets/video/window.jpg" width="720" height="1280" loading="lazy" alt=""><span data-i18n="pEx">Посмотреть пример</span></a>
+          <div class="v-say"><p data-i18n="v2P">Разрежем товар, разберём по слоям или проведём камеру внутрь. Сценарий напишем с нуля.</p><p class="v-ask" data-i18n="v2A">Что вы показываете, когда вас спрашивают, за что такая цена?</p></div>
+          <div class="v-who"><h3 data-i18n="pFor">Кому подходит</h3><p data-i18n="v2F">Двери, матрасы, утепление, тёплый пол, котлы, насосы, оборудование, дом до начала стройки.</p><a class="btn" data-ask="ask2" target="_blank" rel="noopener" data-i18n="pGo">Обсудить</a></div>
+        </div>
+      </details>
+      <details class="v">
+        <summary><span class="v-q"><b data-i18n="v3Q">В жизни ваш товар красивее, чем на фото?</b><span data-i18n="v3W">Ролик с товаром крупным планом, 8–10 секунд</span></span><span class="v-sum"><b data-i18n="v3S">90 000 драмов</b><small data-i18n="v3D">около $250</small></span></summary>
+        <div class="v-body">
+          <a class="v-pic" href="#can"><img src="../assets/video/can.jpg" width="864" height="1080" loading="lazy" alt=""><span data-i18n="pEx">Посмотреть пример</span></a>
+          <div class="v-say"><p data-i18n="v3P">Поставим свет, добавим капли, камень или дерево, проведём камеру совсем рядом. Упаковку можно показать ещё до печати.</p><p class="v-ask" data-i18n="v3A">Захотелось бы вам самим взять свой товар, глядя на его фото?</p></div>
+          <div class="v-who"><h3 data-i18n="pFor">Кому подходит</h3><p data-i18n="v3F">Напитки, мёд, вино, сладости, косметика, украшения, подарочные наборы.</p><a class="btn" data-ask="ask3" target="_blank" rel="noopener" data-i18n="pGo">Обсудить</a></div>
+        </div>
+      </details>
+      <details class="v">
+        <summary><span class="v-q"><b data-i18n="v4Q">Каждому клиенту объясняете одно и то же?</b><span data-i18n="v4W">История с персонажем, 30 секунд</span></span><span class="v-sum"><b data-i18n="v4S">от 250 000 драмов</b><small data-i18n="v4D">от $700</small></span></summary>
+        <div class="v-body">
+          <a class="v-pic" href="#sugar"><img src="../assets/video/sugar.jpg" width="540" height="960" loading="lazy" alt=""><span data-i18n="pEx">Посмотреть пример</span></a>
+          <div class="v-say"><p data-i18n="v4P">Придумаем героя, который объяснит всё за вас: с юмором и без терминов.</p><p class="v-ask" data-i18n="v4A">Сколько раз за неделю вы отвечаете на один и тот же вопрос?</p></div>
+          <div class="v-who"><h3 data-i18n="pFor">Кому подходит</h3><p data-i18n="v4F">Клиники, аптеки, школы, страхование, доставка, товары для детей.</p><a class="btn" data-ask="ask4" target="_blank" rel="noopener" data-i18n="pGo">Обсудить</a></div>
+        </div>
+      </details>
+      <details class="v">
+        <summary><span class="v-q"><b data-i18n="v5Q">Покупатель хочет рассмотреть товар со всех сторон?</b><span data-i18n="v5W">3D-модель на сайте, которую можно крутить</span></span><span class="v-sum"><b data-i18n="v5S">от 150 000 драмов</b><small data-i18n="v5D">от $420</small></span></summary>
+        <div class="v-body">
+          <a class="v-pic" href="#engine"><img src="../engine/poster-light.jpg" width="1200" height="1200" loading="lazy" alt=""><span data-i18n="pEx">Посмотреть пример</span></a>
+          <div class="v-say"><p data-i18n="v5P">Гость поворачивает товар пальцем, разбирает его на части и читает о каждой детали.</p><p class="v-ask" data-i18n="v5A">Что вас чаще всего просят показать поближе?</p></div>
+          <div class="v-who"><h3 data-i18n="pFor">Кому подходит</h3><p data-i18n="v5F">Техника, мебель, инструменты, запчасти, двери, украшения.</p><a class="btn" data-ask="ask5" target="_blank" rel="noopener" data-i18n="pGo">Обсудить</a></div>
+        </div>
+      </details>
+    </div>
+    <p class="firm" data-i18n="pIn">В цену ролика входят музыка или звуки, два круга правок и один формат: вертикальный или квадратный. Точную цену назовём до начала. Половину платите сразу, вторую половину, когда работа готова.</p>
+    <details class="extra">
+      <summary data-i18n="pAdd">Что можно добавить</summary>
+      <dl>
+        <div><dt data-i18n="p1">Ещё один формат</dt><dd data-i18n="p1s">10 000 драмов</dd></div>
+        <div><dt data-i18n="p2">Титры ещё на одном языке</dt><dd data-i18n="p2s">10 000 драмов</dd></div>
+        <div><dt data-i18n="p3">Голос диктора</dt><dd data-i18n="p3s">по цене диктора</dd></div>
+      </dl>
+    </details>
+    <a class="more" href="../index.html#prices" data-i18n="pSites">Цены на сайты</a>
+  </section>
+
+  <section class="ask3">
+    <h2 data-i18n="cH">Что покажем у вас?</h2>
+    <p data-i18n="cP">Расскажите, что продаёте. Предложим, как это показать.</p>
+    <a class="btn" data-ask target="_blank" rel="noopener" data-i18n="askB">Обсудить ролик или 3D</a>
+    <p class="made" data-i18n="cS">Ролики на этой странице без звука. В вашем будет музыка или звуки, которые можно использовать в рекламе. Голос диктора добавим, если нужен.</p>
+  </section>
+</main>
+
+<footer class="foot">
+  <p data-stack>© <span data-year>2026</span> Webjoi, <span data-i18n="foot0">Армения</span>. <span data-i18n="foot1">Этот сайт мы тоже сделали сами.</span></p>
+  <p data-i18n="foot2">Он не собирает данные посетителей и не использует cookie.</p>
+</footer>
+</body>
+</html>
