@@ -1,60 +1,10 @@
-// ===== Контакты: впишите свои данные и сохраните файл =====
-// Пустая строка — кнопка скрывается.
-const CONTACTS = {
-  telegram: "webjoi",   // ник без @, например: webjoi
-  whatsapp: "",   // номер только цифрами с кодом страны, например: 37491000000
-  email: "gosaweb7@gmail.com"       // например: hello@example.com
-};
-// ==========================================================
-// Пока все три пустые, видна кнопка WhatsApp без получателя (только для просмотра). Перед публикацией впишите хотя бы один контакт.
-
-const $ = (s) => document.querySelector(s), $$ = (s) => document.querySelectorAll(s);
-const store = {}; // текущий язык и выбранная работа
-const DICT = window.I18N;
-
-// ---------- Язык: ?lang=hy|ru|en, иначе язык браузера, иначе армянский ----------
-DICT.ru._title = document.title;
-$$("[data-i18n]").forEach((el) => { DICT.ru[el.dataset.i18n] = el.textContent; });
-$$("[data-i18n-alt]").forEach((el) => { DICT.ru[el.dataset.i18nAlt] = el.alt; });
-$$("[data-i18n-aria]").forEach((el) => { DICT.ru[el.dataset.i18nAria] = el.getAttribute("aria-label"); });
-
-function pickLang() {
-  const m = location.search.match(/lang=(hy|ru|en)/);
-  if (m) return m[1];
-  for (const l of navigator.languages || [navigator.language || ""]) {
-    const s = l.slice(0, 2).toLowerCase();
-    if (s === "hy") return "hy";
-    if (["ru", "uk", "be", "kk", "ky"].includes(s)) return "ru";
-    if (s === "en") return "en";
-  }
-  return "hy";
-}
+// Главная: телефон с живым сайтом и анкета. Контакты и язык лежат в base.js.
 
 const workUrl = (k, lang) => "works/" + k + "/index.html?lang=" + lang;
 const shotUrl = (k) => "assets/home/" + k + "-" + store.lang + ".jpg";
 
-// Снимок меняется, только когда новый уже загружен: без пустого места и мигания
-function swapImage(img, src) {
-  img.dataset.want = src;
-  const next = new Image();
-  next.onload = () => { if (img.dataset.want === src) img.src = src; };
-  next.src = src;
-}
-
-// Все три языка лежат на странице друг на друге (stack.js), поэтому при переключении ничего не сдвигается
-Stack.build(DICT, (copy, lang) => {
-  copy.querySelectorAll('a[href^="works/"]').forEach((a) => { a.href = a.getAttribute("href") + "?lang=" + lang; });
-});
-
-function setLang(lang) {
-  const d = DICT[lang];
-  store.lang = lang;
-  Stack.show(DICT, lang);
-  document.title = d._title;
-  $$("[data-i18n-alt]").forEach((el) => { el.alt = d[el.dataset.i18nAlt]; });
-  $$("[data-i18n-aria]").forEach((el) => { el.setAttribute("aria-label", d[el.dataset.i18nAria]); });
-  $$("[data-lang]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.lang === lang));
-  $$("[data-shot]").forEach((i) => { swapImage(i, shotUrl(i.dataset.shot)); i.alt = d.shot[i.dataset.shot]; });
+function onLang(lang) {
+  $$("[data-shot]").forEach((i) => { i.alt = DICT[lang].shot[i.dataset.work]; });
   labelPhone();
   tellFrame();
   updateMessage();
@@ -64,15 +14,6 @@ function setLang(lang) {
 // На широком экране внутри живой сайт, на настоящем телефоне снимок со ссылкой: иначе страница застревает при прокрутке.
 const phone = $(".phone"), wide = matchMedia("(min-width: 900px)");
 let frame = null;
-
-function scrollbarWidth() { // полоса прокрутки Windows прячется за край телефона
-  const d = document.createElement("div");
-  d.className = "probe";
-  document.body.append(d);
-  const w = d.offsetWidth - d.clientWidth;
-  d.remove();
-  return w;
-}
 
 // Сайт в телефоне переключает язык сам, без перезагрузки (works/common.js)
 function tellFrame() {
@@ -114,19 +55,10 @@ function showWork(k) {
   labelPhone();
 }
 
-const fitPhone = () => phone.style.setProperty("--k", phone.clientWidth / 390);
-addEventListener("resize", fitPhone);
-fitPhone();
 wide.addEventListener("change", () => showWork(store.work));
 
 // ---------- Анкета: складывает готовое сообщение, сама ничего не отправляет ----------
 const form = $("[data-brief]");
-const LINKS = {
-  telegram: (v, t) => "https://t.me/" + encodeURIComponent(v.replace(/^@/, "")) + "?text=" + encodeURIComponent(t),
-  whatsapp: (v, t) => "https://wa.me/" + v.replace(/\D/g, "") + "?text=" + encodeURIComponent(t),
-  email: (v, t) => "mailto:" + v + "?subject=Webjoi&body=" + encodeURIComponent(t)
-};
-const noContacts = !Object.values(CONTACTS).some((v) => v.trim());
 
 function updateMessage() {
   const box = form.elements.name;
@@ -139,8 +71,6 @@ function updateMessage() {
     a.hidden = !value && !(noContacts && key === "whatsapp");
     a.href = LINKS[key](value, text);
   });
-  const by = ["telegram", "whatsapp", "email"].find((k) => CONTACTS[k].trim()) || "whatsapp";
-  $("[data-ask]").href = LINKS[by](CONTACTS[by].trim(), DICT[store.lang].ask);
 }
 
 function message(lang) {
@@ -158,8 +88,6 @@ $$("[data-k]").forEach((b) => b.addEventListener("click", () => {
   form.elements.biz.value = b.dataset.k;
   updateMessage();
 }));
-$$("[data-lang]").forEach((b) => b.addEventListener("click", () => setLang(b.dataset.lang)));
-$$("[data-year]").forEach((el) => { el.textContent = new Date().getFullYear(); });
 
 store.work = "coffee";
 store.lang = pickLang();

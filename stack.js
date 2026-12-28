@@ -6,7 +6,8 @@ window.Stack = (function () {
   const LANGS = ["hy", "ru", "en"];
   const plain = [];
   let shown = false;
-  const tidy = (html) => html.replace(/ —/g, "\u00a0—"); // строка не начинается с тире
+  // Строка не начинается с тире, а короткое последнее слово длинного текста не остаётся на строке одно
+  const tidy = (html) => html.replace(/ —/g, "\u00a0—").replace(/^([^<]{60,}) ([^ <]{1,10})$/, "$1\u00a0$2");
 
   function layer(lang, tag) {
     const el = document.createElement(tag);
