@@ -89,12 +89,14 @@ h1 { font-size: clamp(36px, 4.9vw, 76px); line-height: 1.08; max-width: 12.5em; 
 .prices { padding: clamp(64px, 8vw, 120px) var(--pad); }
 .plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px; margin-top: 40px; }
 .prices h3 { font-size: 25px; }
-.sum { font: 560 clamp(40px, 4.6vw, 66px)/1.1 "Noto Serif W", Georgia, Sylfaen, serif; letter-spacing: -0.02em; margin: 6px 0 12px; }
+.sum { font: 560 clamp(32px, 3.2vw, 46px)/1.15 "Noto Serif W", Georgia, Sylfaen, serif; letter-spacing: -0.02em; margin: 6px 0 12px; }
 .firm { margin-top: 44px; font-size: 20px; max-width: 44em; font-weight: 600; }
 .extra { margin-top: 28px; max-width: 860px; }
 .extra dl { padding: 0 22px 16px; }
-.extra dl div { display: flex; justify-content: space-between; gap: 20px; padding: 8px 0; }
-.extra dd { font-weight: 650; white-space: nowrap; }
+.extra dl > div { display: flex; justify-content: space-between; gap: 20px; padding: 8px 0; }
+.extra dd { font-weight: 650; white-space: nowrap; } .extra dd .stack { justify-items: end; }
+@media (max-width: 599px) { .extra dl > div { display: block; } .extra dd .stack { justify-items: start; } } /* на телефоне цена под названием, чтобы диапазон не рвался */
+.extra div.ln > * { display: block; } .extra dt small { font-size: 16px; line-height: 1.45; max-width: 34em; margin-top: 2px; }
 .to3d { display: inline-block; margin-top: 20px; padding: 8px 0; color: inherit; font-weight: 650; text-underline-offset: 5px; }
 .faq { padding: 0 var(--pad) clamp(64px, 8vw, 120px); }
 .faq-list { margin-top: 28px; max-width: 860px; }
@@ -134,7 +136,7 @@ h1 { font-size: clamp(36px, 4.9vw, 76px); line-height: 1.08; max-width: 12.5em; 
 @media (max-width: 374px) { .btn, .say > .btn { padding: 0 10px; font-size: 16.5px; } }
 
 @media (max-width: 899px) { .tabs .ln[lang="hy"] { font-size: 14px; } }
-@media (max-width: 374px) { .nav { gap: 8px; font-size: 15px; } .tabs button, .tabs .ln[lang="hy"] { font-size: 13px; } .extra dl { padding: 0 16px 14px; } .extra dd { white-space: normal; text-align: right; } }
+@media (max-width: 374px) { .nav { gap: 8px; font-size: 15px; } .tabs button, .tabs .ln[lang="hy"] { font-size: 13px; } .extra dl { padding: 0 16px 14px; } }
 
 /* Страница 404 */
 .lost { min-height: 100svh; display: grid; place-content: center; justify-items: start; gap: 22px; padding: 40px var(--pad); background: var(--deep); color: #fff; }
